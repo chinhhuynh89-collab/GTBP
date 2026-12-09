@@ -46,9 +46,14 @@
 
   <div class="card lic" id="lic">
     <div><span class="tag">Bạn đã kích hoạt bản quyền</span></div>
-    <p class="muted" style="margin-bottom:0">Mã KH của bạn:</p>
+    <p class="muted" style="margin-bottom:0">Mã KH cũ của bạn (giữ lại để đối chiếu):</p>
     <div class="makh" id="makh"></div>
-    <p class="muted" style="margin-top:0">Ở ứng dụng mới, bấm <b>KÍCH HOẠT</b> và nhập lại <b>mã kích hoạt bạn đã nhận</b> trước đây. Nếu không còn nhớ mã, hoặc mã KH ở ứng dụng mới khác số trên, nhắn <b>Zalo 0978900921</b> kèm mã KH để được cấp lại.</p>
+    <p class="muted" style="margin-top:0">Ứng dụng mới dùng <b>cách kích hoạt mới, gắn với từng máy</b>, nên mã cũ không nhập lại được. Để được cấp mã mới:</p>
+    <ol class="muted" style="margin-top:0">
+      <li>Cài ứng dụng mới lên màn hình chính (hướng dẫn bên dưới) và <b>mở từ biểu tượng vừa cài</b>.</li>
+      <li>Vào mục <b>Kích hoạt</b>, bấm <b>Sao chép mã máy</b>.</li>
+      <li>Nhắn <b>Zalo 0978900921</b>: Mã máy mới + Mã KH cũ ở trên, để tác giả cấp lại mã kích hoạt.</li>
+    </ol>
   </div>
 
   <div class="card">
@@ -57,7 +62,7 @@
       <li>Bấm <b>Mở ứng dụng mới</b> ở trên.</li>
       <li>Android (Chrome): bấm menu ⋮ → <b>Thêm vào màn hình chính</b> / <b>Cài đặt ứng dụng</b>.</li>
       <li>iPhone (Safari): bấm nút Chia sẻ → <b>Thêm vào MH chính</b>.</li>
-      <li>Sau khi cài xong, có thể xóa biểu tượng ứng dụng cũ.</li>
+      <li>Mở ứng dụng từ biểu tượng vừa cài. Sau đó có thể xóa biểu tượng ứng dụng cũ.</li>
     </ol>
   </div>
 
@@ -74,7 +79,6 @@
     active = localStorage.getItem('pb_trangThai') === '2';
   } catch (e) {}
   if (maKH && /^\d{4,5}$/.test(maKH)) {
-    document.getElementById('go').href = NEW_URL + '#makh=' + maKH;
     if (active) {
       document.getElementById('makh').textContent = maKH;
       document.getElementById('lic').style.display = 'block';

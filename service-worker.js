@@ -3,7 +3,7 @@
    - Mọi lần mở ứng dụng sẽ hiện trang thông báo (index.html mới) có nút mở link mới.
    - KHÔNG xóa bộ nhớ đệm của bản cũ ('giai-toan-pb-*'), để người dùng vẫn
      "Dùng tạm bản cũ" được (?ban-cu=1) và trang thông báo đọc được mã KH. */
-const NOTICE_CACHE = 'gtbp-thong-bao-v3';
+const NOTICE_CACHE = 'gtbp-thong-bao-v4';
 const NOTICE_KEY = new URL('./__thong-bao__', self.location.href).href;
 const OLD_PREFIX = 'giai-toan-pb-';
 
