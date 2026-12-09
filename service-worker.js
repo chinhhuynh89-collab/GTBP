@@ -3,7 +3,7 @@
    - Mọi lần mở ứng dụng sẽ hiện trang thông báo (index.html mới) có nút mở link mới.
    - KHÔNG xóa bộ nhớ đệm của bản cũ ('giai-toan-pb-*'), để người dùng vẫn
      "Dùng tạm bản cũ" được (?ban-cu=1) và trang thông báo đọc được mã KH. */
-const NOTICE_CACHE = 'gtbp-thong-bao-v1';
+const NOTICE_CACHE = 'gtbp-thong-bao-v2';
 const NOTICE_KEY = new URL('./__thong-bao__', self.location.href).href;
 const OLD_PREFIX = 'giai-toan-pb-';
 
@@ -18,17 +18,15 @@ self.addEventListener('install', function (event) {
 });
 
 self.addEventListener('activate', function (event) {
-  event.waitUntil(
-    self.clients.claim().then(function () {
-      return self.clients.matchAll({ type: 'window' });
-    }).then(function (clients) {
-      /* Đang mở bản cũ -> tải lại để hiện thông báo ngay. */
-      return Promise.all(clients.map(function (client) {
-        if (client.url.indexOf('ban-cu=1') !== -1) return null;
-        return client.navigate(client.url).catch(function () {});
-      }));
-    })
-  );
+  event.waitUntil(self.clients.claim());
+  /* Đang mở bản cũ -> tải lại để hiện thông báo ngay. KHÔNG đặt trong waitUntil:
+     lượt tải lại phải chờ service worker kích hoạt xong, chờ lẫn nhau sẽ treo trang. */
+  self.clients.matchAll({ type: 'window' }).then(function (clients) {
+    clients.forEach(function (client) {
+      if (client.url.indexOf('ban-cu=1') !== -1) return;
+      client.navigate(client.url).catch(function () {});
+    });
+  });
 });
 
 function oldMatch(request) {
