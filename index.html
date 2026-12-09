@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giải Toán Pháo Binh đã chuyển địa chỉ</title>
+<meta name="theme-color" content="#232D1A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root{ --bg:#161D10; --card:#232D1A; --line:#3a4a2c; --text:#E9E7D6; --muted:#b7c1a8; --red:#C8302A; --gold:#E8C25A; --ok:#7FBF6A; }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:16px;line-height:1.5}
+  .wrap{max-width:480px;margin:0 auto;padding-top:12px}
+  .eyebrow{color:var(--red);letter-spacing:3px;font-size:.75rem;text-transform:uppercase;text-align:center;font-weight:700}
+  h1{text-align:center;font-size:1.6rem;margin:6px 0 4px;text-transform:uppercase;letter-spacing:1px}
+  .sub{text-align:center;color:var(--gold);font-weight:600;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .btn{display:block;width:100%;text-align:center;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem;letter-spacing:.5px;padding:16px;border-radius:12px;text-transform:uppercase;box-shadow:0 4px 0 #8F1F1B}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8F1F1B}
+  .url{display:block;text-align:center;color:var(--muted);font-size:.85rem;margin-top:8px;word-break:break-all}
+  .lic{display:none}
+  .makh{font-size:1.8rem;font-weight:800;color:var(--gold);letter-spacing:3px;text-align:center;margin:6px 0}
+  .tag{display:inline-block;background:rgba(127,191,106,.15);color:var(--ok);border:1px solid rgba(127,191,106,.4);border-radius:20px;padding:2px 10px;font-size:.8rem;font-weight:700}
+  ol{padding-left:20px;margin:6px 0}
+  li{margin:4px 0}
+  .muted{color:var(--muted);font-size:.9rem}
+  .old{display:none;text-align:center;margin-top:6px}
+  .old a{color:var(--muted);font-size:.85rem}
+  footer{text-align:center;color:#7d8a6c;font-size:.75rem;margin-top:20px}
+  b{color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Thông báo</div>
+  <h1>Giải Toán Pháo Binh</h1>
+  <p class="sub">Ứng dụng đã chuyển sang địa chỉ mới</p>
+
+  <div class="card">
+    <p style="margin-top:0">Từ nay ứng dụng chỉ được cập nhật tại địa chỉ mới. Bấm nút dưới đây để mở và cài lại.</p>
+    <a class="btn" id="go" href="https://giai-toan-phao-binh.web.app/">Mở ứng dụng mới</a>
+    <span class="url">giai-toan-phao-binh.web.app</span>
+  </div>
+
+  <div class="card lic" id="lic">
+    <div><span class="tag">Bạn đã kích hoạt bản quyền</span></div>
+    <p class="muted" style="margin-bottom:0">Mã KH của bạn:</p>
+    <div class="makh" id="makh"></div>
+    <p class="muted" style="margin-top:0">Ở ứng dụng mới, bấm <b>KÍCH HOẠT</b> và nhập lại <b>mã kích hoạt bạn đã nhận</b> trước đây. Nếu không còn nhớ mã, hoặc mã KH ở ứng dụng mới khác số trên, nhắn <b>Zalo 0978900921</b> kèm mã KH để được cấp lại, không mất phí.</p>
+  </div>
+
+  <div class="card">
+    <b>Cách cài lại trên điện thoại</b>
+    <ol class="muted">
+      <li>Bấm <b>Mở ứng dụng mới</b> ở trên.</li>
+      <li>Android (Chrome): bấm menu ⋮ → <b>Thêm vào màn hình chính</b> / <b>Cài đặt ứng dụng</b>.</li>
+      <li>iPhone (Safari): bấm nút Chia sẻ → <b>Thêm vào MH chính</b>.</li>
+      <li>Sau khi cài xong, có thể xóa biểu tượng ứng dụng cũ.</li>
+    </ol>
+  </div>
+
+  <div class="old" id="old"><a href="./?ban-cu=1">Dùng tạm bản cũ trên máy này (không còn cập nhật)</a></div>
+
+  <footer>© 2026 Huỳnh Công Chính - Trường Quân sự QĐ34</footer>
+</div>
+<script>
+(function () {
+  var NEW_URL = 'https://giai-toan-phao-binh.web.app/';
+  var maKH = null, active = false;
+  try {
+    maKH = localStorage.getItem('pb_maKH');
+    active = localStorage.getItem('pb_trangThai') === '2';
+  } catch (e) {}
+  if (maKH && /^\d{4,5}$/.test(maKH)) {
+    document.getElementById('go').href = NEW_URL + '#makh=' + maKH;
+    if (active) {
+      document.getElementById('makh').textContent = maKH;
+      document.getElementById('lic').style.display = 'block';
+    }
+  }
+  /* Chỉ hiện "Dùng tạm bản cũ" khi máy này còn lưu bản cũ trong bộ nhớ đệm. */
+  if ('caches' in window) {
+    caches.keys().then(function (keys) {
+      var old = keys.filter(function (k) { return k.indexOf('giai-toan-pb-') === 0; });
+      return Promise.all(old.map(function (k) {
+        return caches.open(k).then(function (c) { return c.match(new URL('./index.html', location.href).href); });
+      }));
+    }).then(function (found) {
+      if (found && found.some(Boolean)) document.getElementById('old').style.display = 'block';
+    }).catch(function () {});
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js').catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
